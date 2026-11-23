@@ -2,26 +2,15 @@
 
 #include <CamerasPlugin/Core/CameraMessages.h>
 #include <CamerasPlugin/Modifiers/EffectModifiers.h>
+#include <CamerasPlugin/Modifiers/Implementation/ModifierHelpers.h>
 #include <CamerasPlugin/Volumes/CameraShakeVolumeComponent.h>
 #include <Core/Interfaces/PhysicsWorldModule.h>
 #include <Core/World/World.h>
 
+using namespace plCameraModifierHelpers;
+
 namespace
 {
-  plVariant ViewsDefault(plBitflags<plCameraViewKind> views)
-  {
-    return plVariant(static_cast<plInt64>(views.GetValue()));
-  }
-
-  /// Fraction to move toward a target this frame, for an exponential approach with the given time constant.
-  float Follow(float fDeltaSeconds, plTime timeConstant)
-  {
-    if (!timeConstant.IsPositive())
-      return 1.0f;
-
-    return 1.0f - plMath::Exp(-fDeltaSeconds / timeConstant.AsFloatInSeconds());
-  }
-
   /// Smooth noise in roughly -1..1: three incommensurate sines, phase-shifted per channel.
   float SmoothNoise(float fTime, float fSeed)
   {

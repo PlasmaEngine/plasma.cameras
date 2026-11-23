@@ -7,27 +7,17 @@
 #include <CamerasPlugin/Core/CameraWorldModule.h>
 #include <CamerasPlugin/Modifiers/FramingModifiers.h>
 #include <CamerasPlugin/Modifiers/FramingSolver.h>
+#include <CamerasPlugin/Modifiers/Implementation/ModifierHelpers.h>
 #include <CamerasPlugin/Volumes/CameraPointOfInterestComponent.h>
 #include <Core/Interfaces/PhysicsWorldModule.h>
 #include <Core/World/SpatialSystem.h>
 #include <Core/World/World.h>
 #include <Foundation/Types/TagRegistry.h>
 
+using namespace plCameraModifierHelpers;
+
 namespace
 {
-  plVariant ViewsDefault(plBitflags<plCameraViewKind> views)
-  {
-    return plVariant(static_cast<plInt64>(views.GetValue()));
-  }
-
-  float Follow(float fDeltaSeconds, plTime timeConstant)
-  {
-    if (!timeConstant.IsPositive())
-      return 1.0f;
-
-    return 1.0f - plMath::Exp(-fDeltaSeconds / timeConstant.AsFloatInSeconds());
-  }
-
   float Smooth(float t)
   {
     t = plMath::Clamp(t, 0.0f, 1.0f);
