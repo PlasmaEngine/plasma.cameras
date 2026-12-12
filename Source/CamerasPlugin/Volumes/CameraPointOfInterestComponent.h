@@ -6,7 +6,7 @@
 
 struct plMsgExtractRenderData;
 
-using plCameraPointOfInterestComponentManager = plComponentManager<class plCameraPointOfInterestComponent, plBlockStorageType::Compact>;
+using plCameraPointOfInterestComponentManager = plComponentManager<class plCameraPointOfInterestComponent>;
 
 /// \brief Marks something worth looking at: the Look At modifier frames it when the player presses its key.
 ///

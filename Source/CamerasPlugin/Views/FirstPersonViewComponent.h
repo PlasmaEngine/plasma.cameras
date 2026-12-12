@@ -2,7 +2,7 @@
 
 #include <CamerasPlugin/Core/CameraViewComponent.h>
 
-using plFirstPersonViewComponentManager = plComponentManager<class plFirstPersonViewComponent, plBlockStorageType::Compact>;
+using plFirstPersonViewComponentManager = plComponentManager<class plFirstPersonViewComponent>;
 
 /// \brief A camera at a character's eyes.
 ///

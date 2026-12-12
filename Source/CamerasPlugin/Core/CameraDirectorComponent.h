@@ -9,7 +9,7 @@ struct plMsgCameraImpulse;
 struct plMsgCameraRequestView;
 struct plMsgCameraReleaseView;
 
-using plCameraDirectorComponentManager = plComponentManager<class plCameraDirectorComponent, plBlockStorageType::Compact>;
+using plCameraDirectorComponentManager = plComponentManager<class plCameraDirectorComponent>;
 
 /// \brief Decides which camera view a player sees, blends between views and applies the camera modifier stack.
 ///

@@ -2,7 +2,7 @@
 
 #include <CamerasPlugin/Core/CameraViewComponent.h>
 
-using plThirdPersonViewComponentManager = plComponentManager<class plThirdPersonViewComponent, plBlockStorageType::Compact>;
+using plThirdPersonViewComponentManager = plComponentManager<class plThirdPersonViewComponent>;
 
 /// \brief A camera on an arm behind a target, pulled in when the arm would pass through geometry.
 ///

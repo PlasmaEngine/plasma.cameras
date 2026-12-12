@@ -2,7 +2,7 @@
 
 #include <CamerasPlugin/Core/CameraViewComponent.h>
 
-using plTopDownViewComponentManager = plComponentManager<class plTopDownViewComponent, plBlockStorageType::Compact>;
+using plTopDownViewComponentManager = plComponentManager<class plTopDownViewComponent>;
 
 /// \brief A camera high above a target at a fixed pitch: top-down, isometric and strategy games.
 ///

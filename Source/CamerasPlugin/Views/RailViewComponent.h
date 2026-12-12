@@ -2,7 +2,7 @@
 
 #include <CamerasPlugin/Core/CameraViewComponent.h>
 
-using plRailViewComponentManager = plComponentManager<class plRailViewComponent, plBlockStorageType::Compact>;
+using plRailViewComponentManager = plComponentManager<class plRailViewComponent>;
 
 /// \brief A camera that rides along a spline (a dolly track) and looks at a target.
 ///

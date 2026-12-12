@@ -65,7 +65,7 @@ protected:
 //////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////
 
-using plCameraShakeVolumeSphereComponentManager = plComponentManager<class plCameraShakeVolumeSphereComponent, plBlockStorageType::Compact>;
+using plCameraShakeVolumeSphereComponentManager = plComponentManager<class plCameraShakeVolumeSphereComponent>;
 
 /// \brief A spherical volume in which a camera shake will be applied.
 ///

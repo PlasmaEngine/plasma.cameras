@@ -2,7 +2,7 @@
 
 #include <CamerasPlugin/Core/CameraViewComponent.h>
 
-using plFixedViewComponentManager = plComponentManager<class plFixedViewComponent, plBlockStorageType::Compact>;
+using plFixedViewComponentManager = plComponentManager<class plFixedViewComponent>;
 
 /// \brief A camera that stays where it is placed: a security camera, a fixed-angle shot.
 ///

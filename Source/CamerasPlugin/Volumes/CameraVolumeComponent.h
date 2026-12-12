@@ -8,7 +8,7 @@ class plCameraViewComponent;
 struct plMsgExtractRenderData;
 struct plMsgUpdateLocalBounds;
 
-using plCameraVolumeComponentManager = plComponentManager<class plCameraVolumeComponent, plBlockStorageType::Compact>;
+using plCameraVolumeComponentManager = plComponentManager<class plCameraVolumeComponent>;
 
 /// \brief A box or sphere that shows a camera view while the player is inside it.
 ///
