@@ -13,6 +13,12 @@ public class CamerasTestTarget : TargetRules
         UsePCHFiles = false;
         UseUnityBuild = false;
         TargetDependencies.Add("CamerasPlugin");
+
+        // A desktop console program; an Android build of the package is its runtime plugins alone.
+        SupportedPlatforms.Remove(TargetPlatform.Android);
+        Enabled = context.Platform != TargetPlatform.Android;
+        DisabledReason = "The test program runs on the desktop only; build the runtime targets for Android.";
+
         ExtraModules.Add("CamerasTestModule");
     }
 }
