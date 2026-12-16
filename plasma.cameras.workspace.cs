@@ -8,7 +8,12 @@ public class PlasmaCamerasWorkspace : WorkspaceRules
     public PlasmaCamerasWorkspace(BuildContext context) : base(context)
     {
         TargetNames.Add("CamerasPlugin");
-        TargetNames.Add("EditorPluginCameras");
-        TargetNames.Add("CamerasTest");
+
+        // Android builds the runtime plugin only.
+        if (context.Platform != TargetPlatform.Android)
+        {
+            TargetNames.Add("EditorPluginCameras");
+            TargetNames.Add("CamerasTest");
+        }
     }
 }
