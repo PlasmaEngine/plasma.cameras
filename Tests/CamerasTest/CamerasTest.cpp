@@ -10,6 +10,7 @@
 #include <Core/World/World.h>
 #include <Foundation/Configuration/Startup.h>
 #include <Foundation/Math/Random.h>
+#include <GameEngine/Gameplay/InputComponent.h>
 #include <RendererCore/Components/CameraComponent.h>
 
 #include <cstdio>
@@ -478,6 +479,27 @@ namespace
     const float fEnd = pCameraObject->GetGlobalPosition().x;
     Check(fStart > 15.0f && plMath::Abs(fEnd) < 0.001f, "it blends back from the cut camera's pose to the player's view (x at start of blend)", fStart);
   }
+
+  void TestPausedInput()
+  {
+    plWorldDesc desc("CamerasPauseTest");
+    plWorld world(desc);
+    PL_LOCK(world.GetWriteMarker());
+
+    world.SetWorldSimulationEnabled(true);
+
+    plFixedViewComponent* pView = AddView(world, plVec3(0, 0, 0), "Player");
+    plInputComponent* pInput = nullptr;
+    plInputComponent::CreateComponent(pView->GetOwner(), pInput);
+    Step(world, 1);
+    Check(pView->FindInput() == pInput, "a view reads the input component on its object");
+
+    world.GetClock().SetPaused(true);
+    Check(pView->FindInput() == nullptr, "a view reads no input while the game is paused");
+
+    world.GetClock().SetPaused(false);
+    Check(pView->FindInput() == pInput, "it reads the input again when the game goes on");
+  }
 } // namespace
 
 int main(int argc, const char** argv)
@@ -500,6 +522,7 @@ int main(int argc, const char** argv)
     TestModifiers();
     TestDirector();
     TestSequenceYield();
+    TestPausedInput();
   }
 
   std::printf("\n%u checks, %u failed\n", s_uiChecks, s_uiFailures);

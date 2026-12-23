@@ -98,6 +98,7 @@ public:
   const plCameraSubjectInfo& GetSubjectInfo() const { return m_SubjectTracker.GetInfo(); }
 
   /// \brief The input component steering this view, if any: on the subject or its parents, else on this object or its parents.
+  /// None while the clock of the world is paused.
   const plInputComponent* FindInput() const;
 
   /// \brief Builds the modifier context for this view.
