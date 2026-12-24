@@ -108,6 +108,10 @@ void plCameraViewComponent::DrawRig() const
 
 const plInputComponent* plCameraViewComponent::FindInput() const
 {
+  // Views are updated while the game is paused too. The keys and sticks belong to the menu then.
+  if (GetWorld()->GetClock().GetPaused())
+    return nullptr;
+
   const plGameObject* pSubject = nullptr;
   GetWorld()->TryGetObject(GetSubjectObject(), pSubject);
 
